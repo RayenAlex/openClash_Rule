@@ -1,0 +1,6 @@
+# Tailscale 内网 MagicDNS 域名与网段直连规则；引用时请指定 DIRECT
+# 仅放行内部 Tailnet（*.ts.net、100.64.0.0/10、fd7a:115c:a1e0::/48），不影响 tailscale.com 控制台走代理
+
+DOMAIN-SUFFIX,ts.net
+IP-CIDR,100.64.0.0/10,no-resolve
+IP-CIDR6,fd7a:115c:a1e0::/48,no-resolve
