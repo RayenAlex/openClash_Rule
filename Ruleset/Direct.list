@@ -1,11 +1,26 @@
 # 原规则指向 DIRECT；引用时请指定 DIRECT
 # 两份配置均未发现完整覆盖；排除原始清单中的策略冲突。
 
+DOMAIN-SUFFIX,zjkol.top
+DOMAIN-SUFFIX,goofish.com
+DOMAIN-SUFFIX,alibaba-inc.com
+DOMAIN-SUFFIX,ecombdimg.com
+DOMAIN-SUFFIX,ecombdapi.com
+DOMAIN-SUFFIX,qlivecdn.com
+DOMAIN-SUFFIX,tlivesource.com
+DOMAIN-SUFFIX,tlivedns.com
+DOMAIN-SUFFIX,finzfin.com
+DOMAIN-SUFFIX,clickwifi.net
+DOMAIN-SUFFIX,iconntech.com
+DOMAIN-SUFFIX,jpush.io
+DOMAIN-SUFFIX,easytomessage.com
+DOMAIN-SUFFIX,ntp.org
 DOMAIN-SUFFIX,bytegecko.com
 DOMAIN-SUFFIX,fqnovel.com
 DOMAIN-SUFFIX,fqnovelpic.com
 DOMAIN-KEYWORD,qznovel
-DOMAIN,event.96225.com
+DOMAIN-SUFFIX,96225.com
+DOMAIN-SUFFIX,hengyishou.com
 DOMAIN-SUFFIX,cn
 DOMAIN-SUFFIX,cdn20.com
 DOMAIN-SUFFIX,akamaiedge.net
