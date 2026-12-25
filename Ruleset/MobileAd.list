@@ -1,8 +1,9 @@
 # 内容：手机端广告 SDK、开屏/信息流/激励视频广告、归因与统计上报域名
-# 由 217heidai、秋风 AWAvenue、anti-AD、v2fly geosite(category-ads-all)、Johnshall 手工规则交叉比对生成（2026-12-25）
+# 由 GitHub Actions 每日自动生成：交叉比对 217heidai、秋风 AWAvenue、anti-AD、v2fly geosite(category-ads-all)、Johnshall 手工规则
 # 仅收录同时被两个及以上来源收录的域名（AWAvenue 是 217heidai 的上游，合并计票）
-# 已剔除 ACL4SSR BanAD/BanProgramAD 已覆盖的条目、与现有直连/代理规则冲突的条目，以及推送、HTTPDNS、投屏、CDN、风控、支付等功能性域名
-# 仅含 DOMAIN-SUFFIX 规则；引用时请指定 🍃 应用净化（默认 REJECT）
+# 已剔除其他去广告规则已覆盖的条目、与现有直连/代理规则冲突的条目，以及推送、HTTPDNS、投屏、CDN、风控、支付等功能性域名
+# 仅含 DOMAIN / DOMAIN-SUFFIX 规则；引用时请指定 🍃 应用净化（默认 REJECT）
+# 最近更新：2026-12-25；生成脚本 scripts/build_mobilead.py，人工排除项 scripts/mobilead_veto.txt
 
 DOMAIN-SUFFIX,adsgram.ai
 DOMAIN-SUFFIX,trafficfactory.biz
@@ -132,7 +133,6 @@ DOMAIN-SUFFIX,xy-log.tagtic.cn
 DOMAIN-SUFFIX,gg.taoseyy.cn
 DOMAIN-SUFFIX,taou.cn
 DOMAIN-SUFFIX,telecome.cn
-DOMAIN-SUFFIX,testin.cn
 DOMAIN-SUFFIX,adpai.thepaper.cn
 DOMAIN-SUFFIX,ad.thsi.cn
 DOMAIN-SUFFIX,tjqonline.cn
@@ -153,7 +153,6 @@ DOMAIN-SUFFIX,imp.ad.xelements.cn
 DOMAIN-SUFFIX,mon.ad.xelements.cn
 DOMAIN-SUFFIX,tongji.xinmin.cn
 DOMAIN-SUFFIX,yfanads.cn
-DOMAIN-SUFFIX,yhcu.cn
 DOMAIN-SUFFIX,yicha.cn
 DOMAIN-SUFFIX,zhangyuyidong.cn
 DOMAIN-SUFFIX,ads.zhinengxiyifang.cn
@@ -1674,7 +1673,6 @@ DOMAIN-SUFFIX,tracelog-debug.qquanquan.com
 DOMAIN-SUFFIX,qs2zdat2pi.com
 DOMAIN-SUFFIX,qsjdi1vyq.com
 DOMAIN-SUFFIX,qt4wieces3.com
-DOMAIN-SUFFIX,qujishu.com
 DOMAIN-SUFFIX,log.flight.qunar.com
 DOMAIN-SUFFIX,qvfvah7jyb.com
 DOMAIN-SUFFIX,qwapi.com
