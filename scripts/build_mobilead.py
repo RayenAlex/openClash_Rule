@@ -17,7 +17,8 @@
 用法：
   python3 scripts/build_mobilead.py            生成；规则有变化才改写 Ruleset/MobileAd.list
   python3 scripts/build_mobilead.py --check    只报告与现有清单的差异，不写文件
-设置 GITHUB_TOKEN 时走 GitHub API 抓取（限额更高），否则走 raw.githubusercontent.com。
+设置 GITHUB_TOKEN 时走 GitHub API（稳定、限额高）；不设置时走 raw.githubusercontent.com，失败后再试 API。
+本机运行建议先 export GITHUB_TOKEN=$(gh auth token)。
 """
 import argparse
 import collections
@@ -81,16 +82,20 @@ def fetch_text(repo, path, ref, cache_dir):
             return f.read()
 
     quoted = urllib.parse.quote(path, safe='/')
-    headers = {'User-Agent': 'openClash_Rule build_mobilead'}
-    if os.environ.get('GITHUB_TOKEN'):
-        url = API_URL % (repo, quoted, ref)
-        headers['Authorization'] = 'Bearer %s' % os.environ['GITHUB_TOKEN']
-        headers['Accept'] = 'application/vnd.github.raw'
-    else:
-        url = RAW_URL % (repo, ref, quoted)
-
+    api_url, raw_url = API_URL % (repo, quoted, ref), RAW_URL % (repo, ref, quoted)
     reason, delay = None, None
-    for attempt in range(1, 5):
+    for attempt in range(1, 7):
+        headers = {'User-Agent': 'openClash_Rule build_mobilead'}
+        if os.environ.get('GITHUB_TOKEN'):
+            url = api_url
+            headers['Authorization'] = 'Bearer %s' % os.environ['GITHUB_TOKEN']
+            headers['Accept'] = 'application/vnd.github.raw'
+        elif attempt % 2 == 0:
+            # raw 地址偶尔返回 503 / 429：隔一次换走不带鉴权的 API（每小时只有 60 次限额，只作备用）
+            url = api_url
+            headers['Accept'] = 'application/vnd.github.raw'
+        else:
+            url = raw_url
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60) as resp:
                 text = resp.read().decode('utf-8', 'replace')
@@ -101,13 +106,13 @@ def fetch_text(repo, path, ref, cache_dir):
                 f.write(text)
             return text
         except urllib.error.HTTPError as e:
-            reason = 'HTTP %s' % e.code
+            reason = 'HTTP %s %s' % (e.code, url.split('/')[2])
             if e.code == 404:
                 break  # 路径确实不存在，重试没有意义
             delay = e.headers.get('Retry-After')
         except OSError as e:
             reason = str(e)
-        time.sleep(float(delay) if delay and delay.isdigit() else 3 * attempt)
+        time.sleep(min(float(delay), 60) if delay and delay.isdigit() else min(3 * attempt, 20))
     raise RuntimeError('抓取失败：%s/%s@%s（%s）' % (repo, path, ref, reason))
 
 
