@@ -19,6 +19,7 @@ on:
       - 'Ruleset/OpenAi.list'
       - 'Ruleset/Dongqiudi.list'
       - 'Ruleset/Reject.list'
+      - 'Ruleset/YouTubeAd.list'
       - 'Ruleset/Tailscale.list'
 
 permissions:

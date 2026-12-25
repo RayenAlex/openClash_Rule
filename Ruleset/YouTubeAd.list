@@ -1,0 +1,13 @@
+# 内容：YouTube 网页 / App 用到的 Google 自家广告投放、广告匹配与广告统计域名，仅收录现有去广告规则尚未覆盖的部分
+# 可能减少部分展示广告素材及广告统计请求；视频贴片广告与正片同源（*.googlevideo.com），无法可靠拦截
+# 不含 googletagmanager.com、googletagservices.com（广泛用于其他网站）和 app-measurement.com（跨应用使用的 Firebase 统计），也不含 UnBan、Proxy.list 已指定分流的域名
+# 引用时请指定 🛑 广告拦截（默认 REJECT）
+
+DOMAIN-SUFFIX,2mdn.net
+DOMAIN,s0-2mdn-net.l.google.com
+DOMAIN,googleadapis.l.google.com
+DOMAIN,ssl-google-analytics.l.google.com
+DOMAIN,static-doubleclick-net.l.google.com
+DOMAIN,fcmatch.google.com
+DOMAIN,fcmatch.youtube.com
+DOMAIN-SUFFIX,adtrafficquality.google
