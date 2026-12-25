@@ -1,4 +1,4 @@
-name: 更新手机端去广告规则
+name: 自动更新去广告规则
 
 on:
   schedule:
@@ -8,11 +8,12 @@ on:
     branches: [master]
     paths:
       - 'scripts/build_mobilead.py'
+      - 'scripts/build_adguardad.py'
       - 'scripts/mobilead_veto.txt'
       - 'full_fix.ini'
       - 'full_mini.ini'
       - '.github/workflows/update_mobile_ad.yml'
-      # 下面这些清单变了，冲突判断也要跟着重来；MobileAd.list 自身的提交不在其中，避免循环触发
+      # 下面这些清单变了，冲突判断也要跟着重来；MobileAd.list / AdGuardAd.list 自身的提交不在其中，避免循环触发
       - 'Ruleset/Direct.list'
       - 'Ruleset/Proxy.list'
       - 'Ruleset/PT.list'
@@ -40,20 +41,26 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: 生成规则
+      - name: 生成手机端去广告规则
         # 上游抓取失败、规则数异常或单次变化超过 25% 时脚本以非零退出，保留旧清单并让本次运行失败
         run: python3 -I scripts/build_mobilead.py --cache-dir "$RUNNER_TEMP/mobilead-cache"
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
+      - name: 生成 AdGuard 去广告规则
+        # 依赖 MobileAd.list 做去重，严格按 MobileAd -> AdGuardAd 单向顺序运行
+        run: python3 -I scripts/build_adguardad.py --cache-dir "$RUNNER_TEMP/mobilead-cache"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
       - name: 有变化则提交
         run: |
-          if git diff --quiet -- Ruleset/MobileAd.list; then
+          if git diff --quiet -- Ruleset/MobileAd.list Ruleset/AdGuardAd.list; then
             echo "规则无变化"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Ruleset/MobileAd.list
-          git commit -m "chore: 自动更新手机端去广告规则"
+          git add Ruleset/MobileAd.list Ruleset/AdGuardAd.list
+          git commit -m "chore: 自动更新去广告规则"
           git push

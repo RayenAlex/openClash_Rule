@@ -36,6 +36,10 @@ from zoneinfo import ZoneInfo
 MIN_VOTES = 2  # 至少被几个谱系同时收录
 
 OUTPUT = 'Ruleset/MobileAd.list'
+# 下游自动生成清单也不计入"已覆盖"，避免与 MobileAd.list 形成循环依赖
+SKIP_OUTPUTS = {OUTPUT, 'Ruleset/AdGuardAd.list'}
+SELF_REPO = 'RayenAlex/openClash_Rule'
+SELF_BRANCH = 'master'
 VETO_FILE = 'scripts/mobilead_veto.txt'
 INI_NAMES = ('full_fix.ini', 'full_mini.ini')
 # 🍃 应用净化 与 🛑 广告拦截 在两份 ini 里都默认 REJECT
@@ -76,7 +80,8 @@ RAW_RULESET_RE = re.compile(r'https://raw\.githubusercontent\.com/([^/]+/[^/]+)/
 
 def fetch_text(repo, path, ref, cache_dir):
     """取 repo/path@ref 的文本；同一 cache_dir 下只抓一次。抓取失败一律抛异常，绝不返回空内容。"""
-    cache_file = os.path.join(cache_dir, '%s@%s' % (path.replace('/', '_'), ref))
+    cache_key = '%s__%s@%s' % (repo.replace('/', '_'), path.replace('/', '_'), ref)
+    cache_file = os.path.join(cache_dir, cache_key)
     if os.path.exists(cache_file) and os.path.getsize(cache_file) > 0:
         with open(cache_file, encoding='utf-8') as f:
             return f.read()
@@ -151,7 +156,9 @@ def subdomain_of(registrable, d):
 class PSL(object):
     """publicsuffix.org 的公共后缀列表，用来判断一个域名是不是可注册域名。"""
 
-    def __init__(self, text):
+    def __init__(self, text, icann_only=False):
+        if icann_only:
+            text = text.split('===BEGIN PRIVATE DOMAINS===', 1)[0]
         self.rules, self.exceptions = {}, {}
         for line in text.splitlines():
             line = line.split('//', 1)[0].strip().lower()
@@ -316,8 +323,16 @@ def parse_ini(path):
     return refs
 
 
-def is_output(kind, value):
-    return value == OUTPUT if kind in ('inline', 'local') else kind == 'remote' and value[2] == OUTPUT
+def is_output(kind, value, skip_outputs=None):
+    targets = SKIP_OUTPUTS if skip_outputs is None else skip_outputs
+    if kind in ('inline', 'local'):
+        return value in targets
+    return (
+        kind == 'remote'
+        and value[0].lower() == SELF_REPO.lower()
+        and value[1] == SELF_BRANCH
+        and value[2].lstrip('/') in targets
+    )
 
 
 def ref_key(kind, value):
@@ -329,15 +344,23 @@ def ref_text(repo, cache_dir, kind, value):
         return value
     if kind == 'local':
         return read_text(os.path.join(repo, value))
+    # 仅对本仓库 master 分支的规范相对路径直接读本地工作区，保证本地测试和同一次 CI 流水线始终看到最新内容
+    if value[0].lower() == SELF_REPO.lower() and value[1] == SELF_BRANCH:
+        repo_real = os.path.realpath(repo)
+        rel = value[2].lstrip('/')
+        local_path = os.path.realpath(os.path.join(repo_real, rel))
+        if os.path.commonpath([repo_real, local_path]) != repo_real:
+            raise RuntimeError('非法仓库路径：%s' % value[2])
+        return read_text(local_path)
     return fetch_text(value[0], value[2], value[1], cache_dir)
 
 
-def load_ini_rules(repo, cache_dir, report):
+def load_ini_rules(repo, cache_dir, report, skip_outputs=None):
     """两份 ini 引用的全部规则：去广告清单并进 covered，直连 / 代理分组的并进 routed。"""
     covered, covered_kw, routed, seen = {}, [], {}, set()
     for ini in INI_NAMES:
         for group, kind, value in parse_ini(os.path.join(repo, ini)):
-            if is_output(kind, value):  # 清单自己不算"已覆盖"
+            if is_output(kind, value, skip_outputs):  # 清单自己（及指定跳过项）不算"已覆盖"
                 continue
             key = ref_key(kind, value)
             if key in seen:
@@ -489,10 +512,13 @@ def generate(repo, cache_dir, report):
     kept = {d: v for d, v in kept.items() if not routing_conflict(d, v)}
     report['与分流规则无冲突'] = len(kept)
 
-    # 5. 人工排除的功能性域名
+    # 5. 人工排除的功能性域名（同时防止候选后缀吞并被排除的子域名）
     veto_exact, veto_tree = load_veto(repo)
+    veto_ancestors = {p for d in (veto_exact | veto_tree) for p in parents(d)}
     kept = {d: v for d, v in kept.items()
-            if d not in veto_exact and not any(p in veto_tree for p in [d] + parents(d))}
+            if d not in veto_exact
+            and not any(p in veto_tree for p in [d] + parents(d))
+            and not (is_suffix(v) and d in veto_ancestors)}
     report['人工排除后'] = len(kept)
 
     # 6. 一方子域名必须点明用途；注册域名本身已整域收录的，其子域名视为同一广告商
