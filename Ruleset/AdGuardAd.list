@@ -4,7 +4,7 @@
 # 仅收录可安全转换为 DOMAIN-SUFFIX 的规则（已跳过浏览器 CSS/URL 路径规则、其余去广告清单已覆盖项、分流冲突项及人工排除项）
 # 按两份 ini 既有顺序，主站下明确标识的广告/统计子域优先于下游直连/代理分流规则命中
 # 仅含 DOMAIN-SUFFIX 规则；引用时请指定 🛑 广告拦截（默认 REJECT）
-# 最近更新：2026-12-25；生成脚本 scripts/build_adguardad.py，共享人工排除项 scripts/mobilead_veto.txt
+# 最近更新：2026-12-26；生成脚本 scripts/build_adguardad.py，共享人工排除项 scripts/mobilead_veto.txt
 
 DOMAIN-SUFFIX,stape.ac
 DOMAIN-SUFFIX,trk.agency
@@ -272,6 +272,9 @@ DOMAIN-SUFFIX,loggw.alipay.com
 DOMAIN-SUFFIX,loggw-ex.alipay.com
 DOMAIN-SUFFIX,loggw-exsdk.alipay.com
 DOMAIN-SUFFIX,loggw.alipaydns.com
+DOMAIN-SUFFIX,ad-host-backup-asia.oss-ap-southeast-1.aliyuncs.com
+DOMAIN-SUFFIX,ad-host-backup-europe.oss-eu-central-1.aliyuncs.com
+DOMAIN-SUFFIX,ad-host-backup-america.oss-us-west-1.aliyuncs.com
 DOMAIN-SUFFIX,allvideometrika.com
 DOMAIN-SUFFIX,fcm-collect-api.alyac.com
 DOMAIN-SUFFIX,amaerodactylon.com
@@ -1903,6 +1906,7 @@ DOMAIN-SUFFIX,tracker.relaido.jp
 DOMAIN-SUFFIX,ad.smaad.jp
 DOMAIN-SUFFIX,track.span-smt.jp
 DOMAIN-SUFFIX,tver-metrics.streaks.jp
+DOMAIN-SUFFIX,service-ads-api.tver.jp
 DOMAIN-SUFFIX,analytics-beacon.p.uliza.jp
 DOMAIN-SUFFIX,ultraimpression.jp
 DOMAIN-SUFFIX,adxcorp.kr
@@ -2229,6 +2233,7 @@ DOMAIN-SUFFIX,cashprom.ru
 DOMAIN-SUFFIX,stat1.clickfraud.ru
 DOMAIN-SUFFIX,culturaltracking.ru
 DOMAIN-SUFFIX,d1tracker.ru
+DOMAIN-SUFFIX,deepads.ru
 DOMAIN-SUFFIX,analytics.dns-shop.ru
 DOMAIN-SUFFIX,ads.edadeal.ru
 DOMAIN-SUFFIX,et-code.ru
@@ -2281,6 +2286,8 @@ DOMAIN-SUFFIX,agl008.shop
 DOMAIN-SUFFIX,archivedetpartitionvi.shop
 DOMAIN-SUFFIX,eppmedia.si
 DOMAIN-SUFFIX,analytics.vinovo.si
+DOMAIN-SUFFIX,companinons.site
+DOMAIN-SUFFIX,cpmmax.site
 DOMAIN-SUFFIX,demoaccount.site
 DOMAIN-SUFFIX,dgwxaedsrledc.site
 DOMAIN-SUFFIX,dollphoin.site
@@ -2291,6 +2298,7 @@ DOMAIN-SUFFIX,news-cdn.site
 DOMAIN-SUFFIX,news-img.site
 DOMAIN-SUFFIX,onegg.site
 DOMAIN-SUFFIX,rsptkogqvascs.site
+DOMAIN-SUFFIX,successwe.site
 DOMAIN-SUFFIX,wnwtfmpsmslwi.site
 DOMAIN-SUFFIX,tracker.azet.sk
 DOMAIN-SUFFIX,i-reklama.sk
@@ -2304,9 +2312,14 @@ DOMAIN-SUFFIX,ads.dzeko11.st
 DOMAIN-SUFFIX,twitter.sx
 DOMAIN-SUFFIX,vgs-collect-keeper.apps.verygood.systems
 DOMAIN-SUFFIX,4dex.tech
+DOMAIN-SUFFIX,acobt.tech
 DOMAIN-SUFFIX,botradar.tech
+DOMAIN-SUFFIX,cizaa.tech
 DOMAIN-SUFFIX,coolaspen.tech
+DOMAIN-SUFFIX,hely.tech
+DOMAIN-SUFFIX,miskyc.tech
 DOMAIN-SUFFIX,mowell.tech
+DOMAIN-SUFFIX,okvmm.tech
 DOMAIN-SUFFIX,pahtbt.tech
 DOMAIN-SUFFIX,pahter.tech
 DOMAIN-SUFFIX,pahtlf.tech
@@ -2315,7 +2328,9 @@ DOMAIN-SUFFIX,pahtsx.tech
 DOMAIN-SUFFIX,pahtuo.tech
 DOMAIN-SUFFIX,pahtuz.tech
 DOMAIN-SUFFIX,palibzh.tech
+DOMAIN-SUFFIX,pckqac.tech
 DOMAIN-SUFFIX,track.robee.tech
+DOMAIN-SUFFIX,topnotchs.tech
 DOMAIN-SUFFIX,events-collector-api.viacom.tech
 DOMAIN-SUFFIX,log.xpln.tech
 DOMAIN-SUFFIX,zoly.tech
