@@ -4,7 +4,7 @@
 # 仅收录可安全转换为 DOMAIN-SUFFIX 的规则（已跳过浏览器 CSS/URL 路径规则、其余去广告清单已覆盖项、分流冲突项及人工排除项）
 # 按两份 ini 既有顺序，主站下明确标识的广告/统计子域优先于下游直连/代理分流规则命中
 # 仅含 DOMAIN-SUFFIX 规则；引用时请指定 🛑 广告拦截（默认 REJECT）
-# 最近更新：2026-12-26；生成脚本 scripts/build_adguardad.py，共享人工排除项 scripts/mobilead_veto.txt
+# 最近更新：2026-12-27；生成脚本 scripts/build_adguardad.py，共享人工排除项 scripts/mobilead_veto.txt
 
 DOMAIN-SUFFIX,stape.ac
 DOMAIN-SUFFIX,trk.agency
@@ -1046,6 +1046,7 @@ DOMAIN-SUFFIX,trackhorizon.nnmtools.com
 DOMAIN-SUFFIX,noobstriker.com
 DOMAIN-SUFFIX,stats.norton.com
 DOMAIN-SUFFIX,notabl8.com
+DOMAIN-SUFFIX,npmcache.com
 DOMAIN-SUFFIX,metrics.nsureapi.com
 DOMAIN-SUFFIX,count.nuanyuehanxing.com
 DOMAIN-SUFFIX,numnahphineas.com
