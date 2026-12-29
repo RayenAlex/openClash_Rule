@@ -1,4 +1,32 @@
-# 内容：遥测、统计上报等需要直接拒绝的域名
-# 仅收录明确属于遥测 / 统计上报的域名；引用时请指定 🍃 应用净化（默认 REJECT）
+# 内容：遥测、统计上报及明确禁止联网的域名
+# 引用时请指定 🍃 应用净化（默认 REJECT）
 
+# 遥测 / 统计上报
 DOMAIN-SUFFIX,axiom.co
+
+# Anthropic / Claude 官方全系域名（禁止联网）
+DOMAIN-SUFFIX,anthropic.com
+DOMAIN-SUFFIX,anthropic.dev
+DOMAIN-SUFFIX,ant.dev
+DOMAIN-SUFFIX,claude.ai
+DOMAIN-SUFFIX,claude.com
+DOMAIN-SUFFIX,clau.de
+DOMAIN-SUFFIX,claude.app
+DOMAIN-SUFFIX,claude.dev
+DOMAIN-SUFFIX,claude.site
+DOMAIN-SUFFIX,claude-staging.ai
+DOMAIN-SUFFIX,claudeusercontent.com
+DOMAIN-SUFFIX,claudemcpcontent.com
+
+# Anthropic 政企 / 托管与反馈专属域名
+DOMAIN,claude.fedstart.com
+DOMAIN,claude-staging.fedstart.com
+DOMAIN,claude.palantirfedstart.com
+DOMAIN,claude-staging.palantirfedstart.com
+DOMAIN,access-claude.palantirfedstart.com
+DOMAIN,api.interface.feedback
+
+# Claude Code 遥测 / 错误上报精确端点
+DOMAIN,browser-intake-us5-datadoghq.com
+DOMAIN,http-intake.logs.us5.datadoghq.com
+DOMAIN,o1158394.ingest.us.sentry.io
